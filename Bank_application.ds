@@ -1,0 +1,4423 @@
+/*
+ * Author       : zappyworkssoftwaresolutionsi
+ * Generated on : 20-Nov-2025 10:59:21
+ * Version      : 1.0
+ */
+ application "Bank application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Customer_form
+		{
+			displayname = "Customer  form"
+			success message = "Customer Added Successfully"
+			Section1
+			(
+				type = section
+				displayname = "Section"
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			plain1
+			(
+    			type = plaintext
+				value = "<div><span class=\"colour\" style=\"color: rgb(255, 255, 255)\"><span class=\"highlight\" style=\"background-color: rgb(204, 238, 255)\">​</span></span><i><span class=\"size\" style=\"font-size: 32px; background-color: inherit\"><span class=\"colour\" style=\"color: rgb(255, 255, 255)\"><span class=\"highlight\" style=\"background-color: rgb(0, 0, 204)\">BANK OF INDIA</span></span></span></i><br /></div>"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Bank_Details
+			(
+				type = section
+				displayname = "Bank Details"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Bank_Name
+			(
+    			type = text
+				displayname = "Bank Name"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			IFSC_Code
+			(
+    			type = text
+				displayname = "IFSC Code"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Customer_Id
+			(
+    			type = text
+				displayname = "Customer Id"
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Created_on
+			(
+    			type = datetime
+				displayname = "Created on"
+				initial value = "${zoho.currentdate}"
+				timedisplayoptions = "hh:mm"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Branch_Name
+			(
+    			type = text
+				displayname = "Branch Name"
+				initial value = "Tiruvannamalai"
+	 			row = 2
+	 			column = 2   
+				width = medium
+			)
+			Branch_Address
+			(
+    			type = address
+				displayname = "Branch Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 2
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Personal_Details
+			(
+				type = section
+				displayname = "Personal Details"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Photo
+			(
+    			type = image
+				source  = camera
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Date_of_birth
+			(
+    			type = date
+				displayname = "Date of birth"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Age
+			(
+				type = number
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Gender
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Male","Female","Others"}
+				layout = 3
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Account_type
+			(
+				type = picklist
+				displayname = "Account type"
+				maxchar = 100
+				values = {"Major Account","Joint Account"}
+				initial value = "Major Account"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Phone
+			(
+    			type = phonenumber
+	 			row = 3
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 3
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Customer_Address
+			(
+    			type = address
+				displayname = "Customer Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 3
+	 			column = 2   
+				width = medium
+				personal data = true
+			)
+			Nominee_Details
+			(
+				type = section
+				displayname = "Nominee Details"
+				visibility = true
+	 			row = 4
+	 			column = 0   
+				width = medium
+			)
+			Nominee_Name
+			(
+    			type = text
+				displayname = "Nominee Name"
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Nominee_Number
+			(
+    			type = phonenumber
+				displayname = "Nominee Number"
+	 			row = 4
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Niminee_Number
+			(
+				type = number
+				displayname = "Nominee Aadhar Number"
+				maxchar = 12
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Nominee_Relationship
+			(
+				type = picklist
+				displayname = "Nominee Relationship"
+				maxchar = 100
+				values = {"Father","Mother"}
+				initial value = "Father"
+				others option = true
+	 			row = 4
+	 			column = 2   
+				width = medium
+			)
+			Parents_Image
+			(
+    			type = image
+				displayname = "Parents Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 4
+	 			column = 2   
+				width = medium
+			)
+			Section2
+			(
+				type = section
+				displayname = "ID proof"
+				visibility = true
+	 			row = 5
+	 			column = 0   
+				width = medium
+			)
+			Id_proof
+			(
+				type = picklist
+				displayname = "Id proof?"
+				maxchar = 100
+				values = {"Aadhar card","Pan Card"}
+				initial value = "Aadhar card"
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Aaadhar_Image
+			(
+    			type = image
+				displayname = "Aaadhar Image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Pan_image
+			(
+    			type = image
+				displayname = "Pan image"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Aaadhar_Number1
+			(
+    			type = text
+				displayname = "Aaadhar Number"
+	 			row = 5
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = OCR
+									modelname = "Aadhar_card"
+									basefield = Aaadhar_Image
+									taggedfield = "Aaadhar Number"
+						)
+			)
+			Pan_number1
+			(
+    			type = text
+				displayname = "Pan number"
+	 			row = 5
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = OCR
+									modelname = "pan_card"
+									basefield = Pan_image
+									taggedfield = "Pan number"
+						)
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Parents_sign
+			(
+    			type = signature
+				displayname = "Parents sign"
+	 			row = 5
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Signature
+			(
+    			type = signature
+	 			row = 5
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Bank_Account_type1
+			(
+				type = picklist
+				displayname = "Bank Account type"
+				maxchar = 100
+				values = {"Savings account","Current account","Fixed Account"}
+				initial value = "Savings account"
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Tenure
+			(
+				type = picklist
+				maxchar = 100
+				values = {"6","12","24"}
+				initial value = "6"
+				others option = true
+	 			row = 5
+	 			column = 2   
+				width = medium
+			)
+			Fixed_Account
+			(
+    			type = text
+				displayname = "Fixed Account"
+	 			row = 5
+	 			column = 2   
+				width = medium
+			)
+			Fixed_Amount
+			(
+				displayname = "Fixed Amount"
+				type = INR
+				format = commadotindian
+	 			row = 5
+	 			column = 2   
+				width = medium
+			)
+			Current_Account
+			(
+    			type = text
+				displayname = "Current Account"
+	 			row = 5
+	 			column = 2   
+				width = medium
+			)
+			current_Amount
+			(
+				displayname = "Current Amount"
+				type = INR
+				format = commadotindian
+	 			row = 5
+	 			column = 2   
+				width = medium
+			)
+			Declaration
+			(
+				type = section
+				visibility = true
+	 			row = 6
+	 			column = 0   
+				width = medium
+			)
+			plain
+			(
+    			type = plaintext
+				value = "<div style=\"text-align: left\" class=\"align-left\">I hereby declare that the information furnished above is true and correct to the <br /></div><div style=\"text-align: left\" class=\"align-left\">best of my knowledge. I&nbsp; agree to abide by the rules, regulations, and terms &amp; conditions <br /></div><div style=\"text-align: left\" class=\"align-left\">of the Bank.I authorize the Bank to verify the information and documents provided by me.<br /></div>"
+	 			row = 6
+	 			column = 1   
+				width = medium
+			)
+			I_agree_to_the_above_declaration
+			(
+    			type = checkbox
+				displayname = "I agree to the above declaration"
+				initial value = false
+	 			row = 6
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		print template
+			{
+				customer_template
+				{
+							displayname = "customer template"
+							content = {"pageNumberOption":null,"orientation":"null","images":[{"fileName":"","imageId":"","imageType":"","fileId":""},{"fileName":"1757306586821_Bank-of-India-Logo.png","imageId":"img_24737521999999285","imageType":"upload","fileId":"7472402000000010030"}],"imageId":"","isFooterEnabled":false,"containerStyle":"","templateStyle":"text-align: left; width: 793.7px; background-image: none","version":"2","layout":"1","mainLayout":[{"elements":[{"type":"columns","element":{"split":"100","id":"u_elem_2409586399999976","elemStyle":"","collayouts":[{"colElements":[{"type":"spacer","element":{"id":"u_elem_2404886399999976","height":"25"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_24678947999999523","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_27479012999999523","fields":[],"content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><h1\n      style=\"text-align: right; color: rgb(0, 0, 0); font-weight: 400; font-style: normal\"><span>${currentdate}<\/span><span style=\"color: rgb(0, 0, 0); font-family: Lato, Arimo, sans-serif; font-size: 28px; font-weight: 400; font-style: normal\">&nbsp;<\/span><br /><\/h1><\/div>"}},{"type":"image","element":{"imageId":"img_24737521999999285","size":"S","src":"https://creator.zoho.in/appbuilder/zappyworkssoftwaresolutionsi/bank-application/downLoadImage?imgFileId=7472402000000010030&imgFileName=1757306586821_Bank-of-India-Logo.png","captionMargin":"0px auto","alt":"","caption":"","selectFormCompId":"","id":"u_elem_24678945999999046","align":"left","elemStyle":"border: 0px solid rgb(169, 169, 169); margin-right: 10px; width: 150px","formCompId":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_27203026999999285","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_24934025999999046","fields":[],"content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><h1\n      style=\"text-align: center\"><span\n        style=\"background-color: rgba(0, 0, 0, 0)\"><font color=\"#2f78d0\"\n          style=\"\"><b style=\"\"><i>BANK OF INDIA<\/i><\/b><\/font><\/span><\/h1><\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_28282776999999285","elemStyle":"","collayouts":[{"colElements":[{"type":"spacer","element":{"id":"u_elem_28282775999999046","height":"25"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_2835905399999976","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"Fields":[{"Label_Name":"Customer_Name"}],"id":"u_elem_28359047999999523","content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><p\n        style=\"color: rgb(0, 0, 0); font-style: normal; text-align: left\"><b><font\n          style=\"font-size: 16px\">Dear&nbsp; &nbsp;&nbsp;<span\n          style=\"\">${Customer_Name}<\/span><span style=\"color: rgb(0, 0, 0); font-family: Lato, Arimo, sans-serif; font-style: normal\">&nbsp;,<\/span><\/font><\/b><\/p><\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_30369192999999523","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_30369185999999046","fields":[],"content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><p\n      style=\"text-align: left; font-weight: 400; font-style: normal\"><span\n    style=\"background-color: rgb(255, 255, 255); font-size: 16px\"><font><br /><\/font><\/span><\/p><span\n      style=\"background-color: rgb(255, 255, 255)\"><div\n        style=\"text-align: left\"><font style=\"font-size: 16px\"><span\n          style=\"color: rgb(0, 0, 0); letter-spacing: 0px\">Your account has been successfully created with <\/span><strong\n          style=\"color: rgb(0, 0, 0); letter-spacing: 0px\">Bank of India<\/strong><span style=\"color: rgb(0, 0, 0); letter-spacing: 0px\">. We are delighted to welcome you to our banking family. You can now enjoy seamless access to our wide range of banking services, including secure online transactions, account management, and personalized support. Please keep your login credentials safe and do not share them with anyone. We look forward to serving you and building a strong banking relationship with you<\/span><\/font><\/div><\/span><\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3184260","elemStyle":"","collayouts":[{"colElements":[{"type":"spacer","element":{"id":"u_elem_31842596999999285","height":"25"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3197373399999976","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3197372899999976","fields":[],"content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><h1\n      style=\"color: rgb(0, 0, 0); font-weight: 400; font-style: normal; text-align: left\"><font style=\"font-size: 16px\">Your Details<\/font><\/h1><\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3249946","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3254306399999976","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Customer Id","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Customer_Id","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3259639399999976","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_32499450999999046","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Customer Name","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Customer_Name","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_32651582999999523","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3265158","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Date of birth","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Date_of_birth","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_32886256999999285","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_32830005","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Age","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Age","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_32908915999999046","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3300990399999976","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Aaadhar Number","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Aaadhar_Number1","labelTextStyle":""}},{"id":"u_elem_32720705999999046","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Gender","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Gender","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_33199767999999523","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_33928851999999285","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Customer Address","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Customer_Address","labelTextStyle":"","compFields":["address_line_1","address_line_2","district_city","state_province","postal_Code","country"]}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_33333952999999523","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3319976399999976","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Bank Account type","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Bank_Account_type1","labelTextStyle":""}},{"id":"u_elem_3419087399999976","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"width: 300px","fieldLayoutType":"2","labelText":"Signature","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Signature","labelTextStyle":""}},{"type":"text","element":{"id":"u_elem_3333395","fields":[],"content":"<div style=\"background: rgba(0, 0, 0, 0); padding: 0px\"><h1\n      style=\"color: rgb(0, 0, 0); font-weight: 400; font-style: normal; text-align: left\"><font style=\"font-size: 16px\">Bank details<\/font><\/h1><\/div>"}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_33749727999999523","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_33749721999999285","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Bank Name","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Bank_Name","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_3379568899999976","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3379568399999976","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Branch Name","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Branch_Name","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_33818771999999285","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_33818765999999046","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Branch Name","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Branch_Name","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_33841115","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3384111","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Created on","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Created_on","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34280316999999285","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_34280311999999285","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Tenure","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Tenure","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34341735","elemStyle":"","collayouts":[{"colElements":[{"id":"u_elem_3434173","type":"fields","element":{"valueStyle":"width: 50%","valueTextStyle":"","fieldLayoutType":"2","labelText":"Photo","wrapperStyle":"","labelStyle":"width: 50%","Label_Name":"Photo","labelTextStyle":""}}]}]}},{"type":"columns","element":{"split":"100","id":"u_elem_34736542999999523","elemStyle":"","collayouts":[{"colElements":[{"type":"text","element":{"id":"u_elem_3473653899999976","fields":[],"content":"<div\n    style=\"background: rgba(0, 0, 0, 0); padding: 0px; outline: none\"><p\n      style=\"color: rgb(0, 0, 0); font-weight: 400; font-style: normal; text-align: left\"><font\n            style=\"font-size: 16px\"><span>\n\nThank you for choosing <strong>Bank of India<\/strong> \u2013 <em>Relationship Beyond Banking<\/em>. For any queries or assistance, please contact our customer support at <strong><a class=\"decorated-link cursor-pointer\">support@bankofindia.co.in<span><\/span><\/a><\/strong> or call our toll-free number <strong>1800-123-4567<\/strong>. We are always happy to help you with your banking needs.\n\n<\/span><\/font><\/p><\/div>"}}]}]}}],"id":1}],"resize":"a4","themeFont":"lato","isHeaderEnabled":false}
+				}
+			}
+		}
+		form RD_closure
+		{
+			displayname = "RD closure"
+			success message = "Rd Closure Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			RD_Account_number
+			(
+				type = picklist	
+				displayname = "RD Account number"
+				values  = RD_form[Status == "Inactive"].ID
+    			displayformat = [RD_account_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Create_Date
+			(
+    			type = date
+				displayname = "Create Date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Maturity_Date
+			(
+    			type = date
+				displayname = "Maturity Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			intrest
+			(
+    			type = percentage
+				displayname = "Intrest"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Closure_Date
+			(
+    			type = date
+				displayname = "Closure Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Mode_of_credit
+			(
+				type = radiobuttons
+				displayname = "Mode of credit"
+				maxchar = 100
+				values = {"Cash","Cheque"}
+				initial value = "Cash"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Pending","Closed"}
+				initial value = "Pending"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Instalement_amount
+			(
+				displayname = "Instalment amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			No_of_month_paid
+			(
+				type = number
+				displayname = "No of month paid"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Maturity_Amount
+			(
+				displayname = "Maturity Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Delayed_Count
+			(
+				type = number
+				displayname = "Delayed Count"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Penalty
+			(
+				type = INR
+				format = commadotindian
+				initial value = 0
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Total_Maturity_Amount
+			(
+				displayname = "Total Maturity Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Total_Maturity_Amount1
+			(
+    			type = text
+				displayname = "Total Maturity Amount(in words)"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form RD_form
+		{
+			displayname = "RD form"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Saving_account_id
+			(
+				type = picklist	
+				displayname = "SB Account Number"
+				values  = Saving_bank_account[Status == "Active" && Account_type == "Major Account"].ID
+    			displayformat = [SB_Acount_Id + " - " + Customer_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_start_date
+			(
+    			type = date
+				displayname = "RD start date "
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Phone
+			(
+    			type = phonenumber
+				displayname = " Customer Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Next_Due_Date
+			(
+    			type = date
+				displayname = "Next Due Date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_Account_count
+			(
+				type = number
+				displayname = "RD Account count"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Active","Inactive","Closed"}
+				initial value = "Active"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			RD_account_Number
+			(
+    			type = text
+				displayname = "RD account Number"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Installment_Amount
+			(
+				displayname = "Installment Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Tenure
+			(
+				type = picklist
+				displayname = "Tenure( in months)"
+				maxchar = 100
+				values = {"6","12","24","36","48"}
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Intrest
+			(
+    			type = percentage
+				displayname = "Intrest "
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Total_Instalment_Amount
+			(
+				displayname = "Total Instalment Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Current_Balance
+			(
+				displayname = "Current Balance"
+				type = INR
+				format = commadotindian
+				initial value = 000
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Maturity_Date
+			(
+    			type = date
+				displayname = "Maturity Date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form RD_transaction
+		{
+			displayname = "RD transaction"
+			success message = "Rd Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			RD_Account_Number
+			(
+				type = picklist	
+				displayname = "RD Account Number"
+				values  = RD_form[Status == "Active"].ID
+    			displayformat = [RD_account_Number + " - " + Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			open_date
+			(
+    			type = date
+				displayname = "open date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			close_date
+			(
+    			type = date
+				displayname = "Close date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tenure
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Delayed_count
+			(
+				type = number
+				displayname = "Delayed count"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Due_date
+			(
+    			type = date
+				displayname = "Due date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Month_Paid
+			(
+				type = number
+				displayname = "Month Paid"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Next_Due_date
+			(
+    			type = date
+				displayname = "Next Due date"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Monthly_Installment
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Maturity_Amount
+			(
+				displayname = "Maturity Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Maturity_Amount_In_words
+			(
+    			type = text
+				displayname = "Maturity Amount (In words)"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+			Rd_trans_id
+			(
+    			type = text
+				displayname = "Rd transaction id"
+	 			row = 1
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Saving_bank_account
+		{
+			displayname = "Saving bank account"
+			success message = "Bank Account Added Successfully"
+			plain
+			(
+    			type = plaintext
+				value = "<div><span style=\"color: rgb(255, 255, 255)\" class=\"colour\"><span style=\"background-color: rgb(204, 238, 255)\" class=\"highlight\">​</span></span><i><span style=\"font-size: 32px; background-color: inherit\" class=\"size\"><span style=\"color: rgb(255, 255, 255)\" class=\"colour\"><span style=\"background-color: rgb(0, 0, 204)\" class=\"highlight\">BANK OF INDIA</span></span></span></i><br /></div>"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Section
+			(
+				type = section
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Customer_id1
+			(
+				type = picklist	
+				displayname = "Customer  id"
+				values  = Customer_form[Bank_Account_type1 == "Savings account"].ID
+    			displayformat = [Customer_Id + " - " + Customer_Name]
+				allow new entries
+				[
+					displayname = "Add New"
+				]
+				sortorder = ascending
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 3
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 3
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Account_type
+			(
+    			type = text
+				displayname = "Account type"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Gurdian_Name
+			(
+    			type = text
+				displayname = "Gurdian Name"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Gurdian_Number
+			(
+    			type = phonenumber
+				displayname = "Gurdian Number"
+	 			row = 3
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Gurdian_Aadhar_Number
+			(
+				type = number
+				displayname = "Gurdian Aadhar Number"
+				maxchar = 12
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			SB_Acount_Id
+			(
+    			type = text
+				displayname = "SB Acount Id"
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Account_Number
+			(
+				type = number
+				displayname = "Account Number"
+				maxchar = 11
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Open_date
+			(
+    			type = date
+				displayname = "Open date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Deposite_amount
+			(
+				displayname = "Deposit amount"
+				type = INR
+				format = commadotindian
+				initial value = 500
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Deposit_Amount_in_words
+			(
+    			type = text
+				displayname = "Deposit Amount(in words)"
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			SB_Intrest_rate
+			(
+    			type = percentage
+				displayname = "SB Intrest rate"
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Current_Balance
+			(
+				displayname = "Current Balance"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Current_Balance_in_words
+			(
+    			type = text
+				displayname = "Current Balance(in words)"
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Active","Inactive"}
+				initial value = "Active"
+	 			row = 3
+	 			column = 2   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form SB_closure
+		{
+			displayname = "SB closure"
+			success message = "Sb Closure Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			SB_Account_Number
+			(
+				type = picklist	
+				displayname = "SB Account Number"
+				values  = Saving_bank_account.ID
+    			displayformat = [SB_Acount_Id + " - " + Customer_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Date_of_opening
+			(
+    			type = date
+				displayname = "Date of opening"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Balance
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Closure_Date
+			(
+    			type = date
+				displayname = "Closure Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Charge
+			(
+				displayname = "Service Charge"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Settlement
+			(
+				displayname = "Total Settlement"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Settlement_in_words
+			(
+    			type = text
+				displayname = "Total Settlement (in words)"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Mode_of__Settlement
+			(
+				type = radiobuttons
+				displayname = "Mode of Settlement"
+				maxchar = 100
+				values = {"Cash","Cheque"}
+				initial value = "Cash"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Pending","Closed"}
+				initial value = "Pending"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form SB_transaction
+		{
+			displayname = "SB transaction"
+			success message = "Sb Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Transaction_Date
+			(
+    			type = date
+				displayname = " Transaction Date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Saving_Account_id
+			(
+				type = picklist	
+				displayname = "Saving Account id"
+				values  = Saving_bank_account.ID
+    			displayformat = [SB_Acount_Id + " - " + Customer_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SB_Account_Number
+			(
+    			type = text
+				displayname = "SB Account Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Available_Balance
+			(
+				displayname = "Available Balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_Type
+			(
+				type = radiobuttons
+				displayname = "Transaction Type"
+				maxchar = 100
+				values = {"Deposit","Withdraw"}
+				initial value = "Deposit"
+				layout = 3
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Enter_amount_to_withdraw
+			(
+				displayname = "Enter amount to withdraw"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Amount_to_Deposite
+			(
+				displayname = "Amount to Deposite"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Amount
+			(
+				displayname = "Total Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SB_Transaction_ID
+			(
+    			type = text
+				displayname = "SB Transaction ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_id
+			(
+    			type = text
+				displayname = "Transaction id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Transaction_form
+		{
+			displayname = "Transaction form"
+			success message = "Transaction Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Transaction_date
+			(
+    			type = date
+				displayname = "Transaction date"
+				initial value = "${zoho.currentdate}"
+				alloweddays = 1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_Id
+			(
+    			type = text
+				displayname = "Transaction Id"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Account_Number
+			(
+				type = number
+				displayname = "Account Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Name
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Available_Balance
+			(
+				displayname = "Available Balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Transaction_type
+			(
+    			type = text
+				displayname = "Transaction type"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Withdraw_depoiste_amount
+			(
+				displayname = "Withdraw/depoiste amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Current_Balance
+			(
+				displayname = "Current Balance"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Customers
+		{
+			displayName = "All Customers"
+			show all rows from Customer_form    
+			(
+				Customer_Id as "Customer Id"
+				Customer_Name as "Customer Name"
+				Date_of_birth as "Date of birth"
+				Age
+				Phone
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Customer_Email as "Customer Email"
+				Customer_Address  as "Customer Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Id_proof as "Id proof?"
+				Created_on as "Created on"
+				Status
+				Aaadhar_Image as "Aaadhar Image"
+				Account_type as "Account type"
+				Gender
+				Nominee_Name as "Nominee Name"
+				Nominee_Number as "Nominee Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Branch_Name as "Branch Name"
+				Branch_Address  as "Branch Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Pan_image as "Pan image"
+				Aaadhar_Number1 as "Aaadhar Number"
+				Pan_number1 as "Pan number"
+				Niminee_Number as "Nominee Aadhar Number"
+				Photo
+				Signature
+				Bank_Account_type1 as "Bank Account type"
+				Bank_Name as "Bank Name"
+				Nominee_Relationship as "Nominee Relationship"
+				I_agree_to_the_above_declaration as "I agree to the above declaration"
+				IFSC_Code as "IFSC Code"
+				Parents_Image as "Parents Image"
+				Parents_sign as "Parents sign"
+				Fixed_Account as "Fixed Account"
+				Fixed_Amount as "Fixed Amount"
+				Tenure
+				Current_Account as "Current Account"
+				current_Amount as "Current Amount"
+			)
+		}
+		default list All_Bank_Accounts
+		{
+			displayName = "All Bank Accounts"
+			show all rows from Saving_bank_account    
+			(
+				SB_Acount_Id as "SB Acount Id"
+				Customer_id1 as "Customer  id"
+				Customer_Name as "Customer Name"
+				Open_date as "Open date"
+				Deposite_amount as "Deposit amount"
+				SB_Intrest_rate as "SB Intrest rate"
+				Status
+				Account_Number as "Account Number"
+				Account_type as "Account type"
+				Gurdian_Name as "Gurdian Name"
+				Gurdian_Number as "Gurdian Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Gurdian_Aadhar_Number as "Gurdian Aadhar Number"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Current_Balance as "Current Balance"
+				Email
+				Deposit_Amount_in_words as "Deposit Amount(in words)"
+				Current_Balance_in_words as "Current Balance(in words)"
+				ID
+			)
+		}
+		default list All_Sb_Transactions
+		{
+			displayName = "All Sb Transactions"
+			show all rows from SB_transaction    
+			(
+				SB_Transaction_ID as "SB Transaction ID"
+				Saving_Account_id as "Saving Account id"
+				SB_Account_Number as "SB Account Number"
+				Name
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Available_Balance as "Available Balance"
+				Transaction_Type as "Transaction Type"
+				Enter_amount_to_withdraw as "Enter amount to withdraw"
+				Amount_to_Deposite as "Amount to Deposite"
+				Total_Amount as "Total Amount"
+				Transaction_Date as " Transaction Date"
+				Transaction_id as "Transaction id"
+			)
+		}
+		default list All_Transactions
+		{
+			displayName = "All Transactions"
+			show all rows from Transaction_form    
+			(
+				Transaction_Id as "Transaction Id"
+				Transaction_date as "Transaction date"
+				Name
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Available_Balance as "Available Balance"
+				Transaction_type as "Transaction type"
+				Withdraw_depoiste_amount as "Withdraw/depoiste amount"
+				Current_Balance as "Current Balance"
+				Account_Number as "Account Number"
+			)
+		}
+		default list RD_form_Report
+		{
+			displayName = "RD form Report"
+			show all rows from RD_form    
+			(
+				RD_account_Number as "RD account Number"
+				Saving_account_id as "SB Account Number"
+				RD_start_date as "RD start date "
+				Installment_Amount as "Installment Amount"
+				Tenure as "Tenure( in months)"
+				Name as "Customer Name"
+				Customer_Phone as " Customer Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				RD_Account_count as "RD Account count"
+				Status
+				Total_Instalment_Amount as "Total Instalment Amount"
+				Maturity_Date as "Maturity Date"
+				Email
+				Current_Balance as "Current Balance"
+				Next_Due_Date as "Next Due Date"
+				Intrest as "Intrest "
+			)
+		}
+		default list All_Rd_Transactions
+		{
+			displayName = "All Rd Transactions"
+			show all rows from RD_transaction    
+			(
+				RD_Account_Number as "RD Account Number"
+				Name
+				close_date as "Close date"
+				Tenure
+				Monthly_Installment
+				Maturity_Amount as "Maturity Amount"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				open_date as "open date"
+				Due_date as "Due date"
+				Next_Due_date as "Next Due date"
+				Date_field as "Date"
+				Month_Paid as "Month Paid"
+				Rd_trans_id as "Rd transaction id"
+				Delayed_count as "Delayed count"
+				Maturity_Amount_In_words as "Maturity Amount (In words)"
+			)
+		}
+		default list All_Rd_Closures
+		{
+			displayName = "All Rd Closures"
+			show all rows from RD_closure    
+			(
+				RD_Account_number as "RD Account number"
+				Customer_Name as "Customer Name"
+				Create_Date as "Create Date"
+				Maturity_Date as "Maturity Date"
+				Instalement_amount as "Instalment amount"
+				No_of_month_paid as "No of month paid"
+				Maturity_Amount as "Maturity Amount"
+				Closure_Date as "Closure Date"
+				Mode_of_credit as "Mode of credit"
+				Remarks
+				Status
+				Penalty
+				Delayed_Count as "Delayed Count"
+				intrest as "Intrest"
+				Total_Maturity_Amount as "Total Maturity Amount"
+				Total_Maturity_Amount1 as "Total Maturity Amount(in words)"
+			)
+		}
+		default list All_Sb_Closures
+		{
+			displayName = "All Sb Closures"
+			show all rows from SB_closure    
+			(
+				SB_Account_Number as "SB Account Number"
+				Customer_Name as "Customer Name"
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Date_of_opening as "Date of opening"
+				Balance
+				Closure_Date as "Closure Date"
+				Mode_of__Settlement as "Mode of Settlement"
+				Service_Charge as "Service Charge"
+				Total_Settlement as "Total Settlement"
+				Total_Settlement_in_words as "Total Settlement (in words)"
+				Remarks
+				Status
+			)
+		}
+	}
+	pages
+	{
+		page dashboard
+		{
+			displayname = "dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'right'\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#286BDC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#00D9B1'\n    borderWidth = '0px'\n\n\t  value = 'Bank Of India'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '1px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Relationship Beyond Banking'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc><pc \n\t\n>\n\t<image  \n\t\tmarginLeft = '7px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\n    borderColor = '#1F58B8'\n    borderWidth = '0px'\n\tcolor = '#286BDC'\n\tbgColor = '#FFFFFF'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'business-bank'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'outline'\n\/>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\t%&gt;\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n  &lt;meta charset=&quot;UTF-8&quot;&gt;\n  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;\n  &lt;title&gt;Bank of India&lt;\/title&gt;\n  &lt;style&gt;\n    body {\n      margin: 0;\n      padding: 0;\n      height: 100vh;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      background: url(&quot;background.jpg&quot;) no-repeat center center\/cover;\n      font-family: Arial, sans-serif;\n    }\n\n    .container {\n      text-align: center;\n      background: rgba(255, 255, 255, 0.85);\n      padding: 40px;\n      border-radius: 15px;\n      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);\n    }\n\n    h1 {\n      margin: 0;\n      font-size: 2.5em;\n      color: #003366;\n    }\n\n    p {\n      font-size: 1.2em;\n      margin-bottom: 20px;\n      color: #555;\n    }\n\n    button {\n      padding: 12px 25px;\n      font-size: 1.1em;\n      background-color: #003366;\n      color: white;\n      border: none;\n      border-radius: 8px;\n      cursor: pointer;\n      transition: background 0.3s;\n    }\n\n    button:hover {\n      background-color: #0055aa;\n    }\n\n    .form-container {\n      display: none;\n      margin-top: 20px;\n      text-align: left;\n    }\n\n    .form-container input {\n      display: block;\n      width: 100%;\n      margin: 10px 0;\n      padding: 10px;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n    }\n\n    .form-container button {\n      width: 100%;\n    }\n  &lt;\/style&gt;\n&lt;\/head&gt;\n&lt;body&gt;\n  &lt;div class=&quot;container&quot;&gt;\n    &lt;h1&gt;Bank of India&lt;\/h1&gt;\n    &lt;p&gt;Relationship Beyond Banking&lt;\/p&gt;\n    &lt;button onclick=&quot;openForm()&quot;&gt;Get Started&lt;\/button&gt;\n\n    &lt;!-- Form --&gt;\n    &lt;div class=&quot;form-container&quot; id=&quot;appForm&quot;&gt;\n      &lt;h2&gt;Application Form&lt;\/h2&gt;\n      &lt;input type=&quot;text&quot; placeholder=&quot;Full Name&quot; required&gt;\n      &lt;input type=&quot;email&quot; placeholder=&quot;Email&quot; required&gt;\n      &lt;input type=&quot;text&quot; placeholder=&quot;Phone Number&quot; required&gt;\n      &lt;button type=&quot;submit&quot;&gt;Submit&lt;\/button&gt;\n    &lt;\/div&gt;\n  &lt;\/div&gt;\n\n  &lt;script&gt;\n    function openForm() {\n      document.getElementById(&quot;appForm&quot;).style.display = &quot;block&quot;;\n    }\n  &lt;\/script&gt;\n&lt;\/body&gt;\n&lt;\/html&gt;\n&lt;%\n\n}%&gt;]]>\n<\/dsp>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Transactions'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#286BDC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Customer_form.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'Customer_form'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\n\t  value = 'Customer form'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Bank_Accounts'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#286BDC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Saving_bank_account.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'Saving_bank_account'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'SB Account'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='67%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'SB_transaction'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#286BDC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.SB_transaction.Available_Balance.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'SB_transaction'\n\t\ttarget = 'new-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'SB Transaction'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Sb_Closures'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#286BDC'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#BDC9F3'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.SB_closure.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'SB_closure'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'SB Closure'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='48%'\n   \t>\n\t<panel elementName='Panel 5'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'RD_form_Report'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#1F58B8'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.RD_form.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'RD_form'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'RD form'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column><column\n   \t\t width='52%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 6'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'RD_transaction'\n\t\ttarget = 'new-window'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Rd_Transactions'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#1F58B8'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.RD_transaction.RD_Account_Number.Current_Balance.sum'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'RD transactions'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 7'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#BDC9F3'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Rd_Closures'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#1F58B8'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.RD_closure.ID.count'\n>\n<\/text>\n\n<\/pc>\n<\/pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n    action = 'OpenForm'\n\t\tcomponentLinkName = 'RD_closure'\n\t\ttarget = 'same-window'\n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'RD Closures'\n>\n<\/text>\n\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/pc>\n<\/pr>\n<\/panel>\n<\/column>\n<\/row>\n<\/column>\n<\/row>\n<\/layout>\n<\/zml>"
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 date add_one_day(date datevalue)
+                 {
+                 	// 	info datevalue.getDayOfWeek();
+                 	if(datevalue.getDayOfWeek() == 1)
+                 	{
+                 		a = datevalue.addDay(1);
+                 	}
+                 	else
+                 	{
+                 		a = datevalue;
+                 	}
+                 	return a;
+                 }
+				 float negative_value(float Current_Balance)
+                 {
+                 	a = input.Current_Balance.abs();
+                 	return a;
+                 }
+			 }
+		 }
+		workflow
+		{
+		form
+		{
+			Customer_id_generated as "Customer id generated"
+			{
+				type =  form
+				form = Customer_form
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											count = 0;
+										yr = zoho.currentdate.toString("yyyy");
+										month = zoho.currentdate.toString("MM");
+										count = Customer_form.count() + 1;
+										// countStr = count.toString().leftPad(3); 
+										input.Customer_Id = "CUST-" + yr + month + count;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											bankname = "BOI";
+										bankcode = 283152;
+										input.IFSC_Code = bankname + "0" + bankcode;
+						)
+					}
+				}
+
+			}
+			calculate_age_and_no_futu as "calculate age and no future date"
+			{
+				type =  form
+				form = Customer_form
+				record event = on add or edit
+
+				on user input of Date_of_birth
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Date_of_birth != null)
+										{
+											a = input.Date_of_birth.yearsBetween(zoho.currentdate);
+											input.Age = a;
+										}
+										if(input.Date_of_birth >= zoho.currentdate)
+										{
+											alert "Future date will not be allowed";
+											input.Date_of_birth = null;
+										}
+										if(input.Age != null)
+										{
+											if(input.Age < 18)
+											{
+												alert "Since you are a minor, kindly provide your parent/guardian’s details";
+												input.Account_type = "Joint Account";
+											}
+											else if(input.Age >= 18)
+											{
+												input.Age = a;
+												input.Account_type = "Major Account";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields as "hide and disabled fields"
+			{
+				type =  form
+				form = Customer_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Age,Branch_Address,Branch_Name,Created_on,Customer_Id,Bank_Name,IFSC_Code,Current_Account,Fixed_Account;
+					}
+					actions 
+					{
+					Customer_Address.country="India";
+						Branch_Address.postal_Code="606802";
+						Branch_Address.state_province="Tamil Nadu";
+						Branch_Address.country="India";
+						Branch_Address.address_line_1="123";
+						Branch_Address.district_city="Tiruvannamalai";
+						Branch_Address.address_line_2="Durgaiyamman street";
+					}
+					actions 
+					{
+						hide Status;
+					}
+					actions  (Id_proof == "Aadhar card")
+					{
+						show Aaadhar_Image,Aaadhar_Number1;
+					}
+					actions  (Id_proof == "Pan Card")
+					{
+						show Pan_image,Pan_number1;
+					}
+					actions 
+					{
+					Bank_Name="Bank of India";
+					}
+					actions  (Account_type == "Major Account")
+					{
+						hide Nominee_Relationship,Parents_sign,Nominee_Details;
+					}
+					actions  (Account_type == "Joint Account")
+					{
+						show Nominee_Details,Parents_sign;
+					}
+					actions  (Account_type == "Joint Account")
+					{
+						hide Signature;
+					}
+					actions  (Bank_Account_type1 == "Fixed Account")
+					{
+						show Fixed_Account,Fixed_Amount;
+						hide Current_Account,current_Amount;
+					}
+					actions  (Bank_Account_type1 == "Current account")
+					{
+						hide Fixed_Account,Fixed_Amount;
+					}
+					actions  (Bank_Account_type1 == "Savings account")
+					{
+						hide Current_Account,current_Amount,Fixed_Account,Fixed_Amount;
+					}
+				}
+
+			}
+			sb_id_generated as "sb id generated"
+			{
+				type =  form
+				form = Saving_bank_account
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("yyyy");
+										month = zoho.currentdate.toString("MM");
+										count = Saving_bank_account.count() + 1001;
+										input.SB_Acount_Id = "SB" + yr + month + count;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											bankcode = "283";
+										branchname = "152";
+										yr = zoho.currentdate.toString("YY");
+										count = Saving_bank_account.count() + 101;
+										input.Account_Number = bankcode + branchname + yr + count;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields1 as "hide and disabled fields"
+			{
+				type =  form
+				form = Saving_bank_account
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable SB_Acount_Id,Account_Number,Account_type,Customer_Name,Open_date,Phone_Number,Gurdian_Aadhar_Number,Gurdian_Number,Gurdian_Name,Current_Balance,SB_Intrest_rate,Status,Email,Deposit_Amount_in_words,Current_Balance_in_words;
+					}
+				}
+
+			}
+			fetch_all_details as "fetch all details"
+			{
+				type =  form
+				form = Saving_bank_account
+				record event = on add or edit
+
+				on user input of Customer_id1
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Customer_id1 != null)
+										{
+											custRec = Customer_form[ID == input.Customer_id1];
+											if(custRec != null)
+											{
+												input.Customer_Name = custRec.Customer_Name;
+												// input.Aadhar_Number = custRec.Aaadhar_Number1;
+												input.Phone_Number = custRec.Phone;
+												input.Account_type = custRec.Account_type;
+												input.Email = custRec.Customer_Email;
+												if(input.Deposite_amount != null)
+												{
+													input.Deposit_Amount_in_words = input.Deposite_amount.toWords("en-us").proper() + " Rupees";
+												}
+												else
+												{
+													input.Deposit_Amount_in_words = null;
+												}
+												if(custRec.Account_type.equalsIgnoreCase("joint account"))
+												{
+													input.Gurdian_Name = custRec.Nominee_Name;
+													input.Gurdian_Aadhar_Number = custRec.Niminee_Number;
+													input.Gurdian_Number = custRec.Nominee_Number;
+													show Gurdian_Name;
+													show Gurdian_Aadhar_Number;
+													show Gurdian_Number;
+												}
+												else
+												{
+													input.Gurdian_Name = null;
+													input.Gurdian_Aadhar_Number = null;
+													input.Gurdian_Number = null;
+													hide Gurdian_Name;
+													hide Gurdian_Aadhar_Number;
+													hide Gurdian_Number;
+												}
+											}
+										}
+										else
+										{
+											input.Customer_Name = null;
+											// input.Aadhar_Number = custRec.Aaadhar_Number1;
+											input.Phone_Number = null;
+											input.Account_type = null;
+										}
+										input.SB_Intrest_rate = 2.70;
+										if(input.Deposite_amount != null)
+										{
+											input.Current_Balance = input.Deposite_amount;
+											input.Current_Balance_in_words = input.Current_Balance.toWords("en-us").proper() + " Rupees";
+										}
+										else
+										{
+											input.Current_Balance = null;
+											input.Current_Balance_in_words = null;
+										}
+						)
+					}
+				}
+
+			}
+			current_balance as "current balance"
+			{
+				type =  form
+				form = Saving_bank_account
+				record event = on add or edit
+
+				on user input of Deposite_amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Deposite_amount != null && input.Deposite_amount < 0)
+										{
+											input.Deposite_amount = thisapp.negative_value(input.Deposite_amount);
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											input.Current_Balance = 0;
+										if(input.Deposite_amount != null)
+										{
+											input.Current_Balance = input.Deposite_amount;
+										}
+										else
+										{
+											input.Current_Balance = null;
+										}
+						)
+						custom deluge script
+						(
+											if(input.Deposite_amount != null)
+										{
+											input.Deposit_Amount_in_words = input.Deposite_amount.toWords("en-us").proper() + " " + "Rupees";
+											input.Current_Balance = input.Deposite_amount;
+											input.Current_Balance_in_words = input.Current_Balance.toWords("en-us").proper() + " " + "Rupees";
+										}
+										else
+										{
+											input.Deposit_Amount_in_words = null;
+											input.Current_Balance = null;
+											input.Current_Balance_in_words = null;
+										}
+						)
+					}
+				}
+
+			}
+			fetch_all_details1 as "fetch all details"
+			{
+				type =  form
+				form = SB_transaction
+				record event = on add or edit
+
+				on user input of Saving_Account_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Saving_Account_id != null)
+										{
+											fetch = Saving_bank_account[SB_Acount_Id == input.Saving_Account_id.SB_Acount_Id];
+											input.SB_Account_Number = fetch.Account_Number;
+											input.Name = fetch.Customer_Name;
+											input.Phone_Number = fetch.Phone_Number;
+											input.Available_Balance = fetch.Current_Balance;
+										}
+										else
+										{
+											input.SB_Account_Number = null;
+											input.Name = null;
+											input.Phone_Number = null;
+											input.Available_Balance = null;
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_show as "hide and show"
+			{
+				type =  form
+				form = SB_transaction
+				record event = on add or edit
+
+				field rules
+				{
+					actions  (Transaction_Type == "Deposit")
+					{
+						show Amount_to_Deposite;
+					}
+					actions  (Transaction_Type == "Withdraw")
+					{
+						show Enter_amount_to_withdraw;
+					}
+					actions 
+					{
+						disable Available_Balance,Name,Phone_Number,SB_Account_Number,Total_Amount,Transaction_Date;
+					}
+					actions 
+					{
+						hide SB_Transaction_ID,Transaction_id;
+					}
+				}
+
+			}
+			calculate_deposite_amount as "calculate deposite amount"
+			{
+				type =  form
+				form = SB_transaction
+				record event = on add or edit
+
+				on user input of Amount_to_Deposite
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Amount = 0;
+										if(input.Transaction_Type != null)
+										{
+											if(input.Transaction_Type.equalsIgnoreCase("Deposit"))
+											{
+												input.Total_Amount = input.Available_Balance + input.Amount_to_Deposite;
+											}
+										}
+										else
+										{
+											input.Amount_to_Deposite = null;
+											input.Total_Amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			calcualte_withdraw_amount as "calcualte withdraw amount"
+			{
+				type =  form
+				form = SB_transaction
+				record event = on add or edit
+
+				on user input of Enter_amount_to_withdraw
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Total_Amount = 0;
+										if(input.Transaction_Type != null)
+										{
+											if(input.Transaction_Type.equalsIgnoreCase("withdraw"))
+											{
+												// Show alert only when withdrawal is greater than balance
+												if(input.Enter_amount_to_withdraw > input.Available_Balance)
+												{
+													alert "Withdrawal amount cannot be greater than available balance!";
+													input.Enter_amount_to_withdraw = null;
+													input.Total_Amount = null;
+												}
+												else if(input.Enter_amount_to_withdraw < input.Available_Balance)
+												{
+													input.Total_Amount = input.Available_Balance - input.Enter_amount_to_withdraw;
+												}
+											}
+										}
+										else
+										{
+											input.Enter_amount_to_withdraw = null;
+											input.Total_Amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			sb_transaction_id_generat as "sb transaction id generated"
+			{
+				type =  form
+				form = SB_transaction
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("YYYY");
+										count = SB_transaction.count() + 100;
+										input.SB_Transaction_ID = "SBTRANSID-" + yr + count;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											fetch = Saving_bank_account[SB_Acount_Id == input.Saving_Account_id.SB_Acount_Id];
+										if(input.Transaction_Type.equalsIgnoreCase("withdraw"))
+										{
+											fetch.Current_Balance=fetch.Current_Balance - input.Enter_amount_to_withdraw;
+										}
+										else if(input.Transaction_Type.equalsIgnoreCase("Deposit"))
+										{
+											fetch.Current_Balance=fetch.Current_Balance + input.Amount_to_Deposite;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											trans = insert into Transaction_form
+										[
+											Account_Number=input.SB_Account_Number
+											Available_Balance=input.Available_Balance
+											Current_Balance=input.Total_Amount
+											Phone_Number=input.Phone_Number
+											Transaction_date=input.Transaction_Date
+											Name=input.Name
+											Transaction_type=input.Transaction_Type
+											Withdraw_depoiste_amount=input.Enter_amount_to_withdraw
+											Withdraw_depoiste_amount=input.Amount_to_Deposite
+											Transaction_Id=input.SB_Transaction_ID
+											Added_User=zoho.loginuser
+										];
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("YYYY");
+										mo = zoho.currentdate.toString("MM");
+										c = SB_transaction.count() + 1;
+										Transaction_Id = "TID-" + yr + mo + c;
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields2 as "hide and disabled fields"
+			{
+				type =  form
+				form = Transaction_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						hide Transaction_Id;
+					}
+					actions 
+					{
+						disable Transaction_date;
+					}
+				}
+
+			}
+			Transaction_id_generated as "Transaction id generated"
+			{
+				type =  form
+				form = Transaction_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("YYYY");
+										mo = zoho.currentdate.toString("MM");
+										c = Transaction_form.count() + 1;
+										input.Transaction_Id = "TID-" + yr + mo + c;
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields3 as "hide and disabled fields"
+			{
+				type =  form
+				form = RD_form
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Customer_Phone,Name,RD_Account_count,RD_account_Number,RD_start_date,Status,Email,Current_Balance,Next_Due_Date,Intrest;
+					}
+				}
+
+			}
+			RD_id_generated as "RD id generated"
+			{
+				type =  form
+				form = RD_form
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("YYYY");
+										mo = zoho.currentdate.toString("MM");
+										c = RD_form.count() + 1;
+										input.RD_account_Number = "RDID-" + yr + mo + c;
+						)
+					}
+				}
+
+			}
+			fetch_all_details2 as "fetch all details"
+			{
+				type =  form
+				form = RD_form
+				record event = on add or edit
+
+				on user input of Saving_account_id
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Saving_bank_account[SB_Acount_Id == input.Saving_account_id.SB_Acount_Id];
+										if(var.count() > 0)
+										{
+											input.Name = var.Customer_Name;
+											input.Customer_Phone = var.Phone_Number;
+											input.Email = var.Email;
+											if(input.RD_start_date != null)
+											{
+												input.Next_Due_Date = input.RD_start_date.addMonth(1);
+											}
+											if(input.Next_Due_Date.getDayOfWeek() == 1)
+											{
+												input.Next_Due_Date = input.RD_start_date.addMonth(1).addDay(1);
+											}
+										}
+										else
+										{
+											input.Name = "";
+											input.Customer_Phone = "";
+											input.Email = "";
+											input.Next_Due_Date = null;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											rd_list = RD_form[Saving_account_id == input.Saving_account_id];
+										if(rd_list.count() > 0)
+										{
+											a = rd_list.count();
+											input.RD_Account_count = a + 1;
+										}
+										else
+										{
+											input.RD_Account_count = null;
+										}
+						)
+					}
+				}
+
+			}
+			fetch_all_details3 as "fetch all details"
+			{
+				type =  form
+				form = RD_transaction
+				record event = on add or edit
+
+				on user input of RD_Account_Number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											rd_rec = RD_form[RD_account_Number == input.RD_Account_Number.RD_account_Number];
+										if(rd_rec.count() > 0)
+										{
+											input.Name = rd_rec.Name;
+											input.Phone_Number = rd_rec.Customer_Phone;
+											input.Email = rd_rec.Email;
+											input.open_date = rd_rec.RD_start_date;
+											input.Tenure = rd_rec.Tenure.toNumber();
+											input.Monthly_Installment = rd_rec.Installment_Amount;
+											input.close_date = rd_rec.Maturity_Date;
+											input.Due_date = rd_rec.Next_Due_Date;
+											input.Maturity_Amount = input.Monthly_Installment;
+											input.Maturity_Amount_In_words = input.Maturity_Amount.toWords("en-us").proper() + " " + "Rupees";
+											if(input.Due_date != null)
+											{
+												nextDate = input.Due_date.addMonth(1);
+												dayName = nextDate.toString("EEEE");
+												if(dayName == "Sunday")
+												{
+													input.Next_Due_date = nextDate.addDay(1);
+												}
+												else
+												{
+													input.Next_Due_date = nextDate;
+												}
+											}
+											var = RD_transaction[RD_Account_Number == input.RD_Account_Number] sort by Added_Time desc;
+											if(var.count() > 0 && input.Due_date != null && input.Next_Due_date != null)
+											{
+												input.Delayed_count = var.Delayed_count;
+											}
+										}
+										else
+										{
+											input.Name = "";
+											input.Phone_Number = "";
+											input.Email = "";
+											input.open_date = null;
+											input.Tenure = null;
+											input.Monthly_Installment = null;
+											input.close_date = null;
+											input.Due_date = null;
+											input.Next_Due_date = null;
+											input.Maturity_Amount = null;
+											input.Month_Paid = null;
+											input.Maturity_Amount_In_words = null;
+										}
+										var = RD_transaction[RD_Account_Number == input.RD_Account_Number].count() + 1;
+										input.Month_Paid = var;
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields4 as "hide and disabled fields"
+			{
+				type =  form
+				form = RD_transaction
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Maturity_Amount,Email,Monthly_Installment,open_date,Name,close_date,Tenure,Phone_Number,Next_Due_date,Due_date,Date_field,Month_Paid,Delayed_count,Maturity_Amount_In_words;
+					}
+					actions 
+					{
+						hide Rd_trans_id;
+					}
+				}
+
+			}
+			Change_no_of_deposite as "Change no of deposite"
+			{
+				type =  form
+				form = RD_transaction
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = RD_form[ID == input.RD_Account_Number];
+										var.Current_Balance=var.Current_Balance + input.Maturity_Amount;
+										var.Next_Due_Date=input.Next_Due_date;
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											var = RD_transaction[RD_Account_Number = input.RD_Account_Number];
+										v3 = RD_form[RD_account_Number == input.RD_Account_Number.RD_account_Number];
+										if(input.Month_Paid == input.Tenure)
+										{
+											v3.Status="Inactive";
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											yr = zoho.currentdate.toString("YYYY");
+										mo = zoho.currentdate.toString("MM");
+										c = RD_transaction.count() + 1;
+										input.Rd_trans_id = "TRD" + yr + mo + c;
+						)
+						custom deluge script
+						(
+											var = RD_form[RD_account_Number == input.RD_Account_Number.RD_account_Number];
+										var = insert into Transaction_form
+										[
+											Added_User=zoho.loginuser
+											Account_Number=input.RD_Account_Number
+											Name=input.Name
+											Phone_Number=input.Phone_Number
+											Available_Balance=var.Current_Balance
+											Transaction_type="Deposit"
+											Withdraw_depoiste_amount=input.Monthly_Installment
+											Current_Balance=var.Current_Balance + input.Maturity_Amount
+											Transaction_Id=input.Rd_trans_id
+										];
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields5 as "hide and disabled fields"
+			{
+				type =  form
+				form = RD_closure
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Closure_Date,Create_Date,Customer_Name,Instalement_amount,Maturity_Amount,Maturity_Date,No_of_month_paid,Status,intrest,Delayed_Count,Penalty,Total_Maturity_Amount,Total_Maturity_Amount1;
+					}
+				}
+
+			}
+			fetch_all_details4 as "fetch all details"
+			{
+				type =  form
+				form = RD_closure
+				record event = on add or edit
+
+				on user input of RD_Account_number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Customer_Name = input.RD_Account_number.Name;
+										input.Create_Date = input.RD_Account_number.RD_start_date;
+										input.Maturity_Date = input.RD_Account_number.Maturity_Date;
+										input.Instalement_amount = input.RD_Account_number.Installment_Amount;
+										input.Maturity_Amount = input.RD_Account_number.Current_Balance;
+										input.intrest = input.RD_Account_number.Intrest;
+										var = RD_transaction[RD_Account_Number.RD_account_Number == input.RD_Account_number.RD_account_Number];
+										input.Delayed_Count = var.Delayed_count;
+										input.No_of_month_paid = var.Tenure;
+										if(input.intrest != null && input.No_of_month_paid != null && input.Instalement_amount != null)
+										{
+											P = input.Instalement_amount;
+											n = input.No_of_month_paid;
+											r = input.intrest;
+											I = P * n * (n + 1) / 2 * r / (12 * 100);
+											input.Total_Maturity_Amount = P * n + I;
+										}
+										if(input.Total_Maturity_Amount != null)
+										{
+											if(input.Delayed_Count != null)
+											{
+												input.Total_Maturity_Amount = input.Total_Maturity_Amount - input.Delayed_Count * 100;
+											}
+											input.Total_Maturity_Amount1 = input.Total_Maturity_Amount.toWords("en-gb").proper() + " Rupees";
+										}
+										else
+										{
+											input.Total_Maturity_Amount1 = "Amount not available";
+										}
+						)
+					}
+				}
+
+			}
+			calculate_total_installme as "calculate total installment and maturity period"
+			{
+				type =  form
+				form = RD_form
+				record event = on add or edit
+
+				on user input of Tenure
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Installment_Amount != null && input.Tenure != "")
+										{
+											input.Total_Instalment_Amount = input.Installment_Amount * input.Tenure.toNumber();
+										}
+										else
+										{
+											input.Total_Instalment_Amount = "";
+										}
+										if(input.Tenure != "")
+										{
+											input.Maturity_Date = input.RD_start_date.addMonth(input.Tenure.toLong());
+										}
+										else
+										{
+											input.Maturity_Date = null;
+										}
+										if(input.Tenure.toNumber() != null)
+										{
+											input.Maturity_Date = thisapp.add_one_day(input.Maturity_Date);
+										}
+										else
+										{
+											input.Maturity_Date = null;
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Tenure != null)
+										{
+											if(input.Tenure.toNumber() > 24)
+											{
+												input.Intrest = 6.5;
+											}
+											else
+											{
+												input.Intrest = 6;
+											}
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											// if(input.Tenure.toNumber()!=null)
+										// {
+										// 	input.Maturity_Date=thisapp.add_one_day(Maturity_Date);
+										// }
+						)
+					}
+				}
+
+			}
+			paid_month_validation as "paid month validation"
+			{
+				type =  form
+				form = RD_transaction
+				record event = on add or edit
+
+				on user input of Month_Paid
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.RD_Account_Number != null)
+										{
+											if(input.Month_Paid > input.Tenure.toNumber())
+											{
+												alert "Maturity Reached";
+												input.Maturity_Amount_In_words = null;
+												input.Monthly_Installment = null;
+												input.Due_date = null;
+												input.RD_Account_Number = null;
+												input.Tenure = null;
+												input.Date_field = null;
+												input.Rd_trans_id = null;
+												input.Name = null;
+												input.Next_Due_date = null;
+												input.Phone_Number = null;
+												input.Delayed_count = null;
+												input.Maturity_Amount = null;
+												input.Month_Paid = null;
+												input.Email = null;
+												input.close_date = null;
+												input.open_date = null;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			alert_for_duee_date as "alert for duee date"
+			{
+				type =  form
+				form = RD_transaction
+				record event = on add or edit
+
+				on user input of Due_date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.RD_Account_Number != null)
+										{
+											if(input.Date_field > input.Due_date)
+											{
+												alert "Please pay on time next time.";
+											}
+										}
+										if(input.Date_field > input.Due_date)
+										{
+											input.Delayed_count = input.Delayed_count + 1;
+										}
+						)
+					}
+				}
+
+			}
+			change_status as "change status"
+			{
+				type =  form
+				form = RD_closure
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = RD_closure[ID == input.RD_Account_number];
+										input.Status = "Closed";
+										rdform = RD_form[RD_account_Number == input.RD_Account_number.RD_account_Number];
+										rdform.Status="Closed";
+						)
+					}
+				}
+
+			}
+			fetch_all_details5 as "fetch all details"
+			{
+				type =  form
+				form = SB_closure
+				record event = on add or edit
+
+				on user input of SB_Account_Number
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Saving_bank_account[SB_Acount_Id == input.SB_Account_Number.SB_Acount_Id];
+										if(SB_Account_Number != null && var.count() > 0)
+										{
+											input.Customer_Name = var.Customer_Name;
+											input.Phone_Number = var.Phone_Number;
+											input.Email = var.Email;
+											input.Date_of_opening = var.Open_date;
+											input.Balance = var.Current_Balance;
+											if(input.Balance != null)
+											{
+												service_charge = (input.Balance * 2) / 100;
+												input.Service_Charge = service_charge;
+												input.Total_Settlement = input.Balance - input.Service_Charge;
+											}
+											else
+											{
+												input.Service_Charge = null;
+												input.Total_Settlement = null;
+											}
+											input.Total_Settlement_in_words = ifnull(input.Total_Settlement,0).toWords("en-us").proper() + " Rupees";
+										}
+										else
+										{
+											input.Customer_Name = "";
+											input.Phone_Number = "";
+											input.Email = "";
+											input.Date_of_opening = null;
+											input.Balance = null;
+											input.Service_Charge = null;
+											input.Total_Settlement = null;
+											input.Total_Settlement_in_words = "";
+										}
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											var = RD_form[Saving_account_id.SB_Acount_Id == input.SB_Account_Number.SB_Acount_Id];
+										if(var.Status.equalsIgnoreCase("Active"))
+										{
+											alert "Your RD account is active. Please pay the due amount and close the account.";
+										}
+						)
+					}
+				}
+
+			}
+			hide_and_disabled_fields6 as "hide and disabled fields"
+			{
+				type =  form
+				form = SB_closure
+				record event = on add or edit
+
+				field rules
+				{
+					actions 
+					{
+						disable Balance,Closure_Date,Customer_Name,Date_of_opening,Email,Mode_of__Settlement,Phone_Number,Service_Charge,Status,Total_Settlement,Total_Settlement_in_words;
+					}
+					actions 
+					{
+						hide Status;
+					}
+				}
+
+			}
+			changge_status as "changge status"
+			{
+				type =  form
+				form = SB_closure
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											var = Saving_bank_account[SB_Acount_Id == input.SB_Account_Number.SB_Acount_Id];
+										var.Status="Inactive";
+						)
+					}
+				}
+
+			}
+			installment_amount as "installment amount"
+			{
+				type =  form
+				form = RD_form
+				record event = on add or edit
+
+				on user input of Installment_Amount
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Tenure.toNumber() != null)
+										{
+											input.Maturity_Date = thisapp.add_one_day(input.Maturity_Date);
+											info input.Maturity_Date;
+										}
+						)
+					}
+				}
+
+			}
+			total_installment_amount as "total installment amount"
+			{
+				type =  form
+				form = RD_form
+				record event = on add or edit
+
+				on user input of Maturity_Date
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											//
+						)
+					}
+				}
+
+			}
+			email as "email"
+			{
+				type =  form
+				form = Customer_form
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : Customer_Email
+							subject : "Record Added or Updated"
+							message : "<div>${zoho.loginuserid} has added or updated a record in form Customer  form<br></div>"
+							attachments : template : customer_template as pdf
+						)
+					}
+				}
+
+			}
+		}
+
+		schedule
+		{
+			due_remainder as "due remainder"
+			{
+				type =  schedule
+				form = RD_transaction
+				start = Next_Due_date at "08:30:00"
+				end   = close_date
+				frequency = monthly
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.loginuserid"
+							to : Email
+							subject : "Upcoming installment Remainder-${Name}"
+							message : "<div>Dear${Name},<br></div><p data-start=\"260\" data-end=\"361\">This is a reminder regarding your future installment for RD Account&nbsp;${RD_Account_Number}<br></p><ul data-start=\"363\" data-end=\"462\"><li data-start=\"417\" data-end=\"462\"><p style=\"margin-top: 0px;\" data-start=\"419\" data-end=\"462\"><b>Next Due Date:</b> ${Next_Due_date}<br></p></li><li data-start=\"417\" data-end=\"462\"><p style=\"margin-top: 0px;\" data-start=\"419\" data-end=\"462\">We kindly request you to ensure sufficient balance and timely payment to avoid any penalty or interruption in your RD account benefits.<br></p></li></ul><p data-start=\"603\" data-end=\"663\">For any queries, please reach out to our customer support.<br></p><p data-start=\"665\" data-end=\"703\"><br></p><div>Warm regards,<br></div><div><b>BANK OF INDIA]</b><br></div><p><br></p><div><br></div>"
+						)
+					}
+				}
+			}
+			intrest_calculate as "intrest calculate"
+			{
+				type =  schedule
+				form = Saving_bank_account[Account_type == "Active"]
+				start = Open_date at "09:00:00"
+				end   = Added_Time
+				frequency = monthly
+				time zone = "Asia/Kolkata"
+				on start
+				{
+					actions 
+					{
+					on load
+					(
+						// p=input.Current_Balance;
+										// r=0.3;
+										// n=12;
+										var = input.Deposite_amount / 100 * 2;
+										input.Deposite_amount = input.Deposite_amount + var;
+					)
+					}
+				}
+			}
+		}
+
+		approval
+		{
+			book_approval as "book approval"
+			{
+				type =  approval
+				form = Customer_form
+				display fields = [Customer_Id,Customer_Name,Date_of_birth,Age,Gender,Customer_Email]
+				on start
+				{
+				}
+				on level 1
+				{
+					on approve 
+					{
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.loginuserid"
+								to : Customer_Email
+								subject : "Regarding book open"
+								message : "<div>Dear${Customer_Name},<br></div><div><br></div><div>your acoount has been approved.<br></div><div><br></div><div><br></div><div><br></div><div>Warm regards,<br></div><div><b>[bank of india]</b><br></div>"
+							)
+						}
+					}
+					on reject
+					{
+
+						actions 
+						{
+							sendmail
+							(
+								from : zoho.loginuserid
+								to : approver.submitter
+								subject : "Approval Request"
+								message : "Your request has been rejected."
+							)
+						}
+						actions 
+						{
+							sendmail
+							(
+								from : "zoho.loginuserid"
+								to : Customer_Email
+								subject : "Regading book reject"
+								message : "<div>Dear${Customer_Name},<br></div><div><br></div><div><br></div><div>Your not eligible for book open.<br></div><div><br></div><div><br></div><div><br></div><div>warm regards<br></div><div>[AV Bank]</div>"
+							)
+						}
+					}
+				}
+			}
+		}
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Customer_form
+			{
+				label placement = left
+			}
+			form RD_closure
+			{
+				label placement = left
+			}
+			form RD_form
+			{
+				label placement = left
+			}
+			form RD_transaction
+			{
+				label placement = left
+			}
+			form Saving_bank_account
+			{
+				label placement = left
+			}
+			form SB_closure
+			{
+				label placement = left
+			}
+			form SB_transaction
+			{
+				label placement = left
+			}
+			form Transaction_form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Customers
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Id as "Customer Id"
+								Customer_Name as "Customer Name"
+								Date_of_birth as "Date of birth"
+								Age
+								Phone
+								Customer_Email as "Customer Email"
+								Customer_Address as "Customer Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Id as "Customer Id"
+								Customer_Name as "Customer Name"
+								Date_of_birth as "Date of birth"
+								Age
+								Phone
+								Customer_Email as "Customer Email"
+								Customer_Address as "Customer Address"
+								Id_proof as "Id proof?"
+								Created_on as "Created on"
+								Status
+								Aaadhar_Image as "Aaadhar Image"
+								Account_type as "Account type"
+								Gender
+								Nominee_Name as "Nominee Name"
+								Nominee_Number as "Nominee Number"
+								Branch_Name as "Branch Name"
+								Branch_Address as "Branch Address"
+								Pan_image as "Pan image"
+								Aaadhar_Number1 as "Aaadhar Number"
+								Pan_number1 as "Pan number"
+								Niminee_Number as "Nominee Aadhar Number"
+								Photo
+								Signature
+								Bank_Account_type1 as "Bank Account type"
+								Bank_Name as "Bank Name"
+								Nominee_Relationship as "Nominee Relationship"
+								I_agree_to_the_above_declaration as "I agree to the above declaration"
+								IFSC_Code as "IFSC Code"
+								Parents_Image as "Parents Image"
+								Parents_sign as "Parents sign"
+								Fixed_Account as "Fixed Account"
+								Fixed_Amount as "Fixed Amount"
+								Tenure
+								Current_Account as "Current Account"
+								current_Amount as "Current Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Bank_Accounts
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								SB_Acount_Id as "SB Acount Id"
+								Customer_id1 as "Customer  id"
+								Customer_Name as "Customer Name"
+								Open_date as "Open date"
+								Deposite_amount as "Deposit amount"
+								SB_Intrest_rate as "SB Intrest rate"
+								Status
+								ID
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SB_Acount_Id as "SB Acount Id"
+								Customer_id1 as "Customer  id"
+								Customer_Name as "Customer Name"
+								Open_date as "Open date"
+								Deposite_amount as "Deposit amount"
+								SB_Intrest_rate as "SB Intrest rate"
+								Status
+								Account_Number as "Account Number"
+								Account_type as "Account type"
+								Gurdian_Name as "Gurdian Name"
+								Gurdian_Number as "Gurdian Number"
+								Gurdian_Aadhar_Number as "Gurdian Aadhar Number"
+								Phone_Number as "Phone"
+								Current_Balance as "Current Balance"
+								Email
+								Deposit_Amount_in_words as "Deposit Amount(in words)"
+								Current_Balance_in_words as "Current Balance(in words)"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sb_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								SB_Transaction_ID as "SB Transaction ID"
+								Saving_Account_id as "Saving Account id"
+								SB_Account_Number as "SB Account Number"
+								Name
+								Phone_Number as "Phone"
+								Available_Balance as "Available Balance"
+								Transaction_Type as "Transaction Type"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SB_Transaction_ID as "SB Transaction ID"
+								Saving_Account_id as "Saving Account id"
+								SB_Account_Number as "SB Account Number"
+								Name
+								Phone_Number as "Phone"
+								Available_Balance as "Available Balance"
+								Transaction_Type as "Transaction Type"
+								Enter_amount_to_withdraw as "Enter amount to withdraw"
+								Amount_to_Deposite as "Amount to Deposite"
+								Total_Amount as "Total Amount"
+								Transaction_Date as " Transaction Date"
+								Transaction_id as "Transaction id"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Transaction_Id as "Transaction Id"
+								Transaction_date as "Transaction date"
+								Name
+								Phone_Number as "Phone"
+								Available_Balance as "Available Balance"
+								Transaction_type as "Transaction type"
+								Withdraw_depoiste_amount as "Withdraw/depoiste amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Transaction_Id as "Transaction Id"
+								Transaction_date as "Transaction date"
+								Name
+								Phone_Number as "Phone"
+								Available_Balance as "Available Balance"
+								Transaction_type as "Transaction type"
+								Withdraw_depoiste_amount as "Withdraw/depoiste amount"
+								Current_Balance as "Current Balance"
+								Account_Number as "Account Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report RD_form_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								RD_account_Number as "RD account Number"
+								Saving_account_id as "SB Account Number"
+								RD_start_date as "RD start date "
+								Installment_Amount as "Installment Amount"
+								Tenure as "Tenure( in months)"
+								Name as "Customer Name"
+								Total_Instalment_Amount as "Total Instalment Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								RD_account_Number as "RD account Number"
+								Saving_account_id as "SB Account Number"
+								RD_start_date as "RD start date "
+								Installment_Amount as "Installment Amount"
+								Tenure as "Tenure( in months)"
+								Name as "Customer Name"
+								Customer_Phone as " Customer Phone"
+								RD_Account_count as "RD Account count"
+								Status
+								Total_Instalment_Amount as "Total Instalment Amount"
+								Maturity_Date as "Maturity Date"
+								Email
+								Current_Balance as "Current Balance"
+								Next_Due_Date as "Next Due Date"
+								Intrest as "Intrest "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Rd_Transactions
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								RD_Account_Number as "RD Account Number"
+								Name
+								close_date as "Close date"
+								Tenure
+								Monthly_Installment
+								open_date as "open date"
+								Delayed_count as "Delayed count"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								RD_Account_Number as "RD Account Number"
+								Name
+								close_date as "Close date"
+								Tenure
+								Monthly_Installment
+								Maturity_Amount as "Maturity Amount"
+								Phone_Number as "Phone"
+								Email
+								open_date as "open date"
+								Due_date as "Due date"
+								Next_Due_date as "Next Due date"
+								Date_field as "Date"
+								Month_Paid as "Month Paid"
+								Rd_trans_id as "Rd transaction id"
+								Delayed_count as "Delayed count"
+								Maturity_Amount_In_words as "Maturity Amount (In words)"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Rd_Closures
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								RD_Account_number as "RD Account number"
+								Customer_Name as "Customer Name"
+								Create_Date as "Create Date"
+								Maturity_Date as "Maturity Date"
+								Instalement_amount as "Instalment amount"
+								No_of_month_paid as "No of month paid"
+								Maturity_Amount as "Maturity Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								RD_Account_number as "RD Account number"
+								Customer_Name as "Customer Name"
+								Create_Date as "Create Date"
+								Maturity_Date as "Maturity Date"
+								Instalement_amount as "Instalment amount"
+								No_of_month_paid as "No of month paid"
+								Maturity_Amount as "Maturity Amount"
+								Closure_Date as "Closure Date"
+								Mode_of_credit as "Mode of credit"
+								Remarks
+								Status
+								Penalty
+								Delayed_Count as "Delayed Count"
+								intrest as "Intrest"
+								Total_Maturity_Amount as "Total Maturity Amount"
+								Total_Maturity_Amount1 as "Total Maturity Amount(in words)"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Sb_Closures
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								SB_Account_Number as "SB Account Number"
+								Customer_Name as "Customer Name"
+								Phone_Number as "Phone"
+								Email
+								Date_of_opening as "Date of opening"
+								Balance
+								Closure_Date as "Closure Date"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								SB_Account_Number as "SB Account Number"
+								Customer_Name as "Customer Name"
+								Phone_Number as "Phone"
+								Email
+								Date_of_opening as "Date of opening"
+								Balance
+								Closure_Date as "Closure Date"
+								Mode_of__Settlement as "Mode of Settlement"
+								Service_Charge as "Service Charge"
+								Total_Settlement as "Total Settlement"
+								Total_Settlement_in_words as "Total Settlement (in words)"
+								Remarks
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Customers
+				{
+					displayname = "Customers"
+					icon = "shopping-mobile-card"
+					form  Customer_form
+					{
+						icon = "design-2-form"
+					}
+					report All_Customers
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Bank_Accounts
+				{
+					displayname = "Bank Accounts"
+					icon = "business-bank"
+					form  Saving_bank_account
+					{
+						icon = "business-money-coins"
+					}
+					report All_Bank_Accounts
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sb_Transactions
+				{
+					displayname = "Sb Transactions"
+					icon = "business-calculator"
+					form  SB_transaction
+					{
+						icon = "business-calculator"
+					}
+					report All_Sb_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Transactions
+				{
+					displayname = "Transactions"
+					icon = "business-calculator"
+					form  Transaction_form
+					{
+						icon = "design-2-form"
+					}
+					report All_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section RD_form
+				{
+					displayname = "RD form"
+					icon = "design-2-form"
+					form  RD_form
+					{
+						icon = "design-2-form"
+					}
+					report RD_form_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Rd_Transactions
+				{
+					displayname = "Rd Transactions"
+					icon = "business-cheque"
+					form  RD_transaction
+					{
+						icon = "tech-desktop"
+					}
+					report All_Rd_Transactions
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Rd_Closures
+				{
+					displayname = "Rd Closures"
+					icon = "tech-desktop"
+					form  RD_closure
+					{
+						icon = "location-route-open"
+					}
+					report All_Rd_Closures
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Sb_Closures
+				{
+					displayname = "Sb Closures"
+					icon = "tech-desktop"
+					form  SB_closure
+					{
+						icon = "tech-desktop"
+					}
+					report All_Sb_Closures
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section dashboard
+				{
+					displayname = "dashboard"
+					icon = "ui-1-dashboard-half"
+					page dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			new theme = 11
+			font = "lato"
+			color options
+			{
+				color = "1"
+			}
+			logo
+			{
+				preference = "none"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Customer_form
+			{
+				label placement = auto
+			}
+			form RD_closure
+			{
+				label placement = auto
+			}
+			form RD_form
+			{
+				label placement = auto
+			}
+			form RD_transaction
+			{
+				label placement = auto
+			}
+			form Saving_bank_account
+			{
+				label placement = auto
+			}
+			form SB_closure
+			{
+				label placement = auto
+			}
+			form SB_transaction
+			{
+				label placement = auto
+			}
+			form Transaction_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Customer_form
+			{
+				label placement = auto
+			}
+			form RD_closure
+			{
+				label placement = auto
+			}
+			form RD_form
+			{
+				label placement = auto
+			}
+			form RD_transaction
+			{
+				label placement = auto
+			}
+			form Saving_bank_account
+			{
+				label placement = auto
+			}
+			form SB_closure
+			{
+				label placement = auto
+			}
+			form SB_transaction
+			{
+				label placement = auto
+			}
+			form Transaction_form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = turquoise
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
